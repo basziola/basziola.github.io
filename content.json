@@ -25,13 +25,24 @@
   ],
   "projects": [
     {
+      "title": "Vazio Brand Animation",
+      "client": "Vazio",
+      "category": "Brand motion",
+      "year": "2026",
+      "thumb": "work/vazio.jpg",
+      "video": "",
+      "link": "https://vimeo.com/1243050987",
+      "about": "Brand animation for Vazio, an independent creative agency in the UK, bringing their visual identity to life through motion across digital platforms."
+    },
+    {
       "title": "PNL Hub Logistics Explainer",
       "client": "PNLHub",
       "category": "Explainer",
       "year": "2026",
       "thumb": "work/pnlhub.jpg",
       "video": "",
-      "link": "https://vimeo.com/1173549355"
+      "link": "https://vimeo.com/1173549355",
+      "about": "Explainer for PNLHub, a logistics platform connecting shippers and transporters in real time: verified transporters, live tracking and secure payments."
     },
     {
       "title": "Fanpool for Love Fantasy",
@@ -40,7 +51,8 @@
       "year": "2025",
       "thumb": "work/fanpool.jpg",
       "video": "",
-      "link": "https://vimeo.com/1138535132"
+      "link": "https://vimeo.com/1138535132",
+      "about": "A high-energy piece for Love Fantasy, home of P2P Fantasy Premier League contests, built around their bold identity and gameplay."
     },
     {
       "title": "AV Studios 2023 Showreel",
@@ -49,7 +61,8 @@
       "year": "2024",
       "thumb": "work/avstudios.jpg",
       "video": "",
-      "link": "https://vimeo.com/906196214"
+      "link": "https://vimeo.com/906196214",
+      "about": "Showreel for AV Studios bringing together their branding projects, event work, Behance features and awards."
     },
     {
       "title": "Ilemotion Showreel 2023",
@@ -58,7 +71,8 @@
       "year": "2024",
       "thumb": "work/reel2023.jpg",
       "video": "",
-      "link": "https://vimeo.com/906188723"
+      "link": "https://vimeo.com/906188723",
+      "about": "Highlights from a year of 2D and 3D motion work."
     }
   ],
   "services": [
@@ -95,5 +109,39 @@
       "Figma"
     ]
   },
-  "company": "Ilemotion Studios Ltd"
+  "company": "Ilemotion Studios Ltd",
+  "youtube": "https://www.youtube.com/channel/UC_Ciw0cfgkeyGFUpiH2fw8g",
+  "tiktok": "https://tiktok.com/@ilemotion",
+  "resources": [
+    {
+      "title": "Project files",
+      "text": "After Effects project files from my tutorials and work, on Gumroad.",
+      "url": "https://ilemotion.gumroad.com",
+      "icon": "files"
+    },
+    {
+      "title": "1 month free Skillshare",
+      "text": "Learn motion design on Skillshare, free for your first month.",
+      "url": "https://skl.sh/4sO9KPb",
+      "icon": "learn"
+    },
+    {
+      "title": "Logo animation waitlist",
+      "text": "Join the waitlist and be first to know when it opens.",
+      "url": "https://tally.so/r/XxWoAY",
+      "icon": "bell"
+    },
+    {
+      "title": "Newsletter",
+      "text": "Notes on motion design, process and tools, on Substack.",
+      "url": "https://substack.com/@ilemotion",
+      "icon": "news"
+    },
+    {
+      "title": "YouTube",
+      "text": "Tutorials and breakdowns.",
+      "url": "https://www.youtube.com/channel/UC_Ciw0cfgkeyGFUpiH2fw8g",
+      "icon": "youtube"
+    }
+  ]
 }
