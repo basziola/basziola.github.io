@@ -276,8 +276,12 @@ function build(C) {
     hm.insertAdjacentHTML('beforeend', `<iframe src="https://player.vimeo.com/video/${vimeoId(hv)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&dnt=1" allow="autoplay; fullscreen" style="opacity:0;transition:opacity 1s"></iframe>`);
     const fr = hm.querySelector('iframe'); fr.onload = () => setTimeout(() => fr.style.opacity = 1, 900);
   } else if (hv) {
-    hm.insertAdjacentHTML('beforeend', `<video src="${esc(hv)}" ${C.hero.poster ? `poster="${esc(C.hero.poster)}"` : ''} autoplay muted loop playsinline style="opacity:0;transition:opacity 1s"></video>`);
-    hm.querySelector('video').oncanplay = e => e.target.style.opacity = 1;
+    hm.insertAdjacentHTML('beforeend', `<video src="${esc(hv)}" ${C.hero.poster ? `poster="${esc(C.hero.poster)}"` : ''} autoplay muted loop playsinline webkit-playsinline preload="auto" style="opacity:0;transition:opacity 1s"></video>`);
+    const v = hm.querySelector('video'); v.muted = true; v.defaultMuted = true;
+    v.addEventListener('playing', () => v.style.opacity = 1);
+    const go = () => v.play().catch(() => {}); go();
+    document.addEventListener('touchstart', go, { once: true, passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   } else hm.classList.add('todo');
 
   // full reel in a lightbox
