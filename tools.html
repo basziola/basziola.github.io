@@ -95,7 +95,7 @@ body.open #menu .side { opacity:1; }
 
 /* ---------- sections ---------- */
 section { padding:130px 0 0; }
-body[data-page] .home-only, body:not([data-page="projects"]) .projects-only, body:not([data-page="tools"]) .tools-only, body:not([data-page="resources"]) .resources-only { display:none !important; }
+body[data-page] .home-only, body:not([data-page="projects"]) .projects-only, body:not([data-page="tools"]) .tools-only, body:not([data-page="resources"]) .resources-only, body:not([data-page="contact"]) .contact-only { display:none !important; }
 body[data-page="projects"] #allwork, body[data-page="tools"] #tools, body[data-page="resources"] #resources { padding-top:150px; }
 #allwork .filters { margin:6px 0 30px; }
 .sh { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:44px; flex-wrap:wrap; }
@@ -193,6 +193,51 @@ a.app:hover { border-color:rgba(0,228,153,.5); transform:translateY(-3px); }
 .app .go { margin-left:auto; color:var(--muted); font-size:22px; transition:transform .3s var(--ease), color .3s; } a.app:hover .go { transform:translateX(4px); color:var(--accent); }
 .app.soon { opacity:.5; }
 
+/* contact / booking page */
+body[data-page="contact"] #book { padding-top:150px; }
+body[data-page="contact"] .say { display:none; }
+body[data-page="contact"] footer { padding-top:100px; }
+.bk { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:40px; }
+.bk > * { min-width:0; }
+.bk-l { position:sticky; top:120px; }
+.bk-l h2 { max-width:none; }
+.bk-l #bkIntro { color:#b9bdc3; font-size:17.5px; margin:20px 0 0; }
+.hint { color:var(--dim); font-size:13px; margin-top:7px; } .fl.bad .hint { display:none; }
+.bk-media { margin-top:40px; position:relative; aspect-ratio:16/9; border-radius:20px; overflow:hidden; background:#111215 url(work/reel.jpg) center/cover; border:1px solid var(--line); cursor:pointer; }
+.bk-media video, .bk-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.bk-media .btn { position:absolute; left:16px; bottom:16px; padding:10px 18px; font-size:14px; background:rgba(0,0,0,.45); }
+.bk-f { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:36px; }
+.bk-f h3 { margin:0 0 6px; font-size:24px; letter-spacing:-.02em; }
+.bk-f .sub { margin:0 0 28px; color:var(--muted); font-size:14.5px; }
+.fr { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.fl { display:block; margin-bottom:20px; }
+.fl > span { display:block; font-size:14px; font-weight:650; color:#d4d7db; margin-bottom:9px; }
+.fl small { color:var(--dim); font-weight:500; }
+.fl input, .fl select, .fl textarea { width:100%; background:#0a0b0d; border:1px solid #26282e; border-radius:12px; color:var(--text); font:16px/1.4 var(--font); padding:14px 16px; transition:border-color .2s, box-shadow .2s; }
+.fl textarea { min-height:130px; resize:vertical; }
+.fl input::placeholder, .fl textarea::placeholder { color:#53575e; }
+.fl select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:42px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e939b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:16px; }
+.fl select.empty { color:#6b7078; } .fl option { color:#000; }
+.fl select:disabled { cursor:not-allowed; opacity:.55; }
+.fl input:focus, .fl select:focus, .fl textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,228,153,.15); }
+.fl.bad input, .fl.bad select, .fl.bad textarea { border-color:#e0605a; }
+.err { color:#f08a84; font-size:13px; margin-top:7px; display:none; } .fl.bad .err { display:block; }
+.hp { position:absolute; left:-9999px; }
+[hidden] { display:none !important; }
+.bk-f .btn.fill { width:100%; justify-content:center; padding:17px 26px; font-size:16.5px; margin-top:6px; }
+.bk-f .btn[disabled] { opacity:.6; cursor:wait; transform:none; }
+.fine { color:var(--muted); font-size:14px; margin:18px 0 0; text-align:center; line-height:1.7; }
+.fine a { color:var(--text); font-weight:700; border-bottom:2px solid var(--accent); padding-bottom:1px; }
+.fine a:hover { color:var(--accent); }
+.fine small { display:block; color:var(--dim); font-size:13px; }
+.sent { text-align:center; padding:40px 10px; }
+.sent .ok { width:64px; height:64px; border-radius:50%; background:var(--accent); color:var(--on); display:grid; place-items:center; margin:0 auto 22px; }
+.sent h3 { font-size:28px; margin-bottom:10px; } .sent p { color:var(--muted); margin:0 auto; max-width:36ch; }
+.fail { margin-top:14px; padding:14px 16px; border-radius:12px; background:rgba(224,96,90,.1); border:1px solid rgba(224,96,90,.35); color:#f2b1ad; font-size:14.5px; }
+.fail a { color:var(--text); font-weight:700; text-decoration:underline; }
+@media (max-width:960px) { .bk { grid-template-columns:1fr; gap:34px; } .bk-l { position:static; } .bk-media { display:none; } }
+@media (max-width:640px) { .bk-f { padding:24px 20px; border-radius:18px; } .fr { grid-template-columns:1fr; gap:0; } body[data-page="contact"] #book { padding-top:120px; } }
+
 /* footer */
 .say { padding:150px 0 110px; }
 .say p { margin:0 0 18px; color:var(--muted); font-weight:600; font-size:17px; }
@@ -246,7 +291,7 @@ footer .soc svg { width:19px; height:19px; }
       <li><a href="./#studio"><small>04</small>The Studio</a></li>
       <li><a href="tools.html"><small>05</small>Free Tools</a></li>
       <li><a href="resources.html"><small>06</small>Resources</a></li>
-      <li><a href="./#contact"><small>07</small>Contact</a></li>
+      <li><a href="contact.html"><small>07</small>Contact</a></li>
     </ul>
     <div class="side"><span>New project?</span><a id="menuMail" href="#"><b data-c="email"></b></a><span>Based in</span><b data-c="location"></b><div class="rlinks" id="rlinks"></div></div>
   </div></nav>
@@ -259,7 +304,7 @@ footer .soc svg { width:19px; height:19px; }
   <div class="wrap">
     <h1 id="headline"></h1>
     <p data-c="hero.intro"></p>
-    <div class="ctas"><a class="btn fill" id="heroMail" href="#">Start a project</a><button class="btn" id="reelBtn">▶ Watch the reel</button></div>
+    <div class="ctas"><a class="btn fill" id="heroMail" href="contact.html">Start a project</a><button class="btn" id="reelBtn">▶ Watch the reel</button></div>
     <div class="trust" id="trust"><div class="t">Trusted by<b>brands &amp; agencies</b></div></div>
   </div>
 </section>
@@ -277,7 +322,7 @@ footer .soc svg { width:19px; height:19px; }
 </div></section>
 
 <section id="services" class="home-only"><div class="wrap">
-  <div class="sh rv"><div><div class="kick">What we do</div><h2>The creative partner for brands that move.</h2></div><a class="link" href="#contact">Start a project</a></div>
+  <div class="sh rv"><div><div class="kick">What we do</div><h2>The creative partner for brands that move.</h2></div><a class="link" href="contact.html">Start a project</a></div>
   <div class="svc" id="svc"></div>
 </div></section>
 
@@ -298,6 +343,43 @@ footer .soc svg { width:19px; height:19px; }
 <section id="resources" class="resources-only"><div class="wrap">
   <div class="sh"><div><div class="kick">Resources</div><h2>Files, courses and notes for <em>motion designers.</em></h2></div></div>
   <div class="apps" id="resList"></div>
+</div></section>
+
+<section id="book" class="contact-only"><div class="wrap bk">
+  <div class="bk-l">
+    <div class="kick">Start a project</div>
+    <h2 id="bkHead"></h2>
+    <p id="bkIntro"></p>
+    <div class="bk-media" id="bkMedia" role="button" tabindex="0" aria-label="Watch the reel"></div>
+  </div>
+  <div class="bk-f" id="bkBox">
+    <form id="bkForm" novalidate>
+      <h3>Tell us about your project</h3>
+      <p class="sub">Fields marked * are required. Takes about two minutes.</p>
+      <div class="fr">
+        <label class="fl"><span>Your name *</span><input name="Name" autocomplete="name" placeholder="Full name" required><div class="err">Please add your name.</div></label>
+        <label class="fl"><span>Company <small>(optional)</small></span><input name="Company" autocomplete="organization" placeholder="Company or brand"></label>
+      </div>
+      <div class="fr">
+        <label class="fl"><span>Email *</span><input name="Email" type="email" autocomplete="email" placeholder="name@company.com" required><div class="err">Please add a valid email so we can reply.</div></label>
+        <label class="fl"><span>Where are you based? <small>(optional)</small></span><input name="Location" autocomplete="country-name" placeholder="City, country"></label>
+      </div>
+      <div class="fr">
+        <label class="fl"><span>What do you need? *</span><select name="Service" id="bkSvc" class="empty"><option value="" selected>Select…</option></select><div class="err">Please pick one.</div></label>
+        <label class="fl" id="bkBudWrap"><span>Budget range *</span><select name="Budget" id="bkBud" class="empty" disabled><option value="" selected>Pick a service first</option></select><div class="hint">Final quote after a quick call.</div><div class="err">Please pick a budget range.</div></label>
+        <label class="fl" id="bkBudFree" hidden><span>Your budget <small>(optional)</small></span><input name="BudgetText" placeholder="e.g. $800"></label>
+      </div>
+      <label class="fl" id="bkOther" hidden><span>Tell us what you need *</span><input name="Other" placeholder="e.g. a title sequence, a UI animation…"><div class="err">Please tell us what you need.</div></label>
+      <label class="fl"><span>How many videos?</span><select name="Videos" id="bkCount" class="empty"><option value="" selected>Select…</option></select></label>
+      <label class="fl"><span>Project brief *</span><textarea name="Brief" placeholder="What's the product or brand, what is the video for, and when do you need it?" required></textarea><div class="err">Please tell us a little about the project.</div></label>
+      <label class="fl"><span>References <small>(optional)</small></span><textarea name="References" style="min-height:84px" placeholder="Links to videos or styles you like"></textarea></label>
+      <label class="fl"><span>Where did you find our work? <small>(optional)</small></span><select name="Source" id="bkSrc" class="empty"><option value="" selected>Select…</option></select></label>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn fill" type="submit" id="bkSend">Send project brief</button>
+      <div id="bkFail"></div>
+      <p class="fine">Prefer email? <a id="bkMail" href="#" data-c="email"></a></p>
+    </form>
+  </div>
 </div></section>
 
 <div id="contact"><div class="wrap">
@@ -331,7 +413,8 @@ function build(C) {
   const fit = () => { big.style.fontSize = '100px'; const room = big.parentElement.clientWidth; big.style.fontSize = Math.min(110, Math.floor(100 * room / big.scrollWidth)) + 'px'; };
   fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   const mail = 'mailto:' + C.email + '?subject=' + encodeURIComponent('New project');
-  ['#heroMail', '#ctaMail', '#menuMail', '#mbarMail'].forEach(id => $(id).href = mail);
+  ['#ctaMail', '#menuMail', '#mbarMail', '#bkMail'].forEach(id => $(id).href = mail);
+  booking(C);
   $('#yr').textContent = new Date().getFullYear();
 
   // headline: last word in green, words rise in one by one
@@ -430,6 +513,84 @@ function build(C) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
   document.querySelectorAll('.card canvas').forEach(cv => placeholder(cv, +cv.dataset.i));
+}
+
+// contact page: reel + project form, delivered by FormSubmit to the studio inbox
+function booking(C) {
+  const B = C.booking; if (!B || document.body.dataset.page !== 'contact') return;
+  // headline: booking.accent word in green
+  $('#bkHead').innerHTML = B.accent ? esc(B.headline).replace(new RegExp('\\b(' + B.accent + ')\\b', 'i'), '<em>$1</em>') : esc(B.headline);
+  $('#bkIntro').textContent = B.intro || '';
+  // left side media (desktop only): mp4 loop or a gif/image; click opens the full reel
+  const m = $('#bkMedia');
+  if (B.media && matchMedia('(min-width:961px)').matches) {
+    m.innerHTML = (/\.(gif|png|jpe?g|webp)$/i.test(B.media) ? `<img src="${esc(B.media)}" alt="">` : `<video src="${esc(B.media)}" autoplay muted loop playsinline preload="metadata"></video>`)
+      + (C.hero.reel ? '<span class="btn">▶ Watch the reel</span>' : '');
+    const v = m.querySelector('video'); if (v) { v.muted = true; v.play().catch(() => {}); }
+  }
+  if (C.hero.reel) { m.onclick = () => openVideo(C.hero.reel); m.onkeydown = e => { if (e.key === 'Enter') openVideo(C.hero.reel); }; }
+  else m.removeAttribute('role');
+
+  const opt = list => list.map(v => `<option>${esc(v)}</option>`).join('');
+  $('#bkSvc').insertAdjacentHTML('beforeend', opt(B.services.map(s => s.title)));
+  $('#bkCount').insertAdjacentHTML('beforeend', opt(B.counts));
+  $('#bkSrc').insertAdjacentHTML('beforeend', opt(B.sources));
+  const f = $('#bkForm'), svc = $('#bkSvc'), bud = $('#bkBud');
+  const greyEmpty = s => s.classList.toggle('empty', !s.value);
+  f.querySelectorAll('select').forEach(s => s.addEventListener('change', () => greyEmpty(s)));
+  // budget ranges follow the chosen service; "Something else" gets free text instead
+  const setService = () => {
+    const s = B.services.find(x => x.title === svc.value), other = !!s && !s.budgets.length;
+    $('#bkOther').hidden = !other; $('#bkBudFree').hidden = !other; $('#bkBudWrap').hidden = other;
+    bud.disabled = !s || other;
+    bud.innerHTML = `<option value="" selected>${s ? 'Select…' : 'Pick a service first'}</option>` + (s ? opt(s.budgets) : '');
+    greyEmpty(bud); $('#bkBudWrap').classList.remove('bad');
+  };
+  svc.addEventListener('change', setService);
+  const want = (new URLSearchParams(location.search).get('service') || '').toLowerCase();
+  const pre = want && B.services.find(s => s.title.toLowerCase().includes(want));
+  if (pre) { svc.value = pre.title; greyEmpty(svc); setService(); }
+
+  const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const isOther = () => !$('#bkOther').hidden;
+  const check = () => {
+    let first = null;
+    const mark = (el, bad) => { el.classList.toggle('bad', bad); if (bad && !first) first = el; };
+    mark(f.Name.closest('.fl'), !f.Name.value.trim());
+    mark(f.Email.closest('.fl'), !okEmail(f.Email.value));
+    mark(svc.closest('.fl'), !svc.value);
+    if (svc.value && !isOther()) mark($('#bkBudWrap'), !bud.value);
+    if (isOther()) mark($('#bkOther'), !f.Other.value.trim());
+    mark(f.Brief.closest('.fl'), !f.Brief.value.trim());
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.querySelector('input,textarea,select')?.focus({ preventScroll: true }); }
+    return !first;
+  };
+  const unmark = e => e.target.closest('.fl.bad')?.classList.remove('bad');
+  f.addEventListener('input', unmark); f.addEventListener('change', unmark);
+
+  f.onsubmit = async e => {
+    e.preventDefault(); $('#bkFail').innerHTML = '';
+    if (!check()) return;
+    const service = isOther() ? 'Something else: ' + f.Other.value.trim() : svc.value;
+    const d = { Name: f.Name.value.trim(), Company: f.Company.value.trim(), Email: f.Email.value.trim(), Location: f.Location.value.trim(),
+      Service: service, Budget: isOther() ? f.BudgetText.value.trim() : bud.value, 'Number of videos': f.Videos.value,
+      Brief: f.Brief.value.trim(), References: f.References.value.trim(), 'Found us on': f.Source.value };
+    Object.keys(d).forEach(k => { if (!d[k]) d[k] = '—'; });
+    const payload = { ...d, _subject: `New project: ${d.Name}${d.Company !== '—' ? ' (' + d.Company + ')' : ''} – ${isOther() ? 'Something else' : svc.value}`, _replyto: d.Email, _template: 'table', _captcha: 'false', _honey: f._honey.value };
+    const btn = $('#bkSend'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + C.email, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+      $('#bkBox').innerHTML = `<div class="sent"><div class="ok"><svg viewBox="0 0 24 24" width="28" height="28"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Brief received.</h3><p>Thanks, ${esc(d.Name.split(' ')[0])}. We'll read it properly and reply to ${esc(d.Email)} with next steps.</p></div>`;
+      $('#bkBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send project brief';
+      const body = Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const mail = 'mailto:' + C.email + '?subject=' + encodeURIComponent('New project: ' + d.Name) + '&body=' + encodeURIComponent(body);
+      $('#bkFail').innerHTML = `<div class="fail">That didn't send. Please try again, or <a href="${esc(mail)}">send it by email instead</a> (your answers are filled in for you).</div>`;
+    }
+  };
 }
 
 function openVideo(u) {

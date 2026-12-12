@@ -143,5 +143,69 @@
       "url": "https://www.youtube.com/channel/UC_Ciw0cfgkeyGFUpiH2fw8g",
       "icon": "youtube"
     }
-  ]
+  ],
+  "booking": {
+    "headline": "Move into the house of motion.",
+    "intro": "Join the global and local brands already in our care.",
+    "media": "work/reel-loop.mp4",
+    "services": [
+      {
+        "title": "Logo animation",
+        "budgets": [
+          "$500 – $1,000",
+          "$1,000 – $2,500",
+          "$2,500+"
+        ]
+      },
+      {
+        "title": "Brand animation",
+        "budgets": [
+          "$1,000 – $2,500",
+          "$2,500 – $5,000",
+          "$5,000 – $10,000",
+          "$10,000+"
+        ]
+      },
+      {
+        "title": "Motion video / explainer",
+        "budgets": [
+          "$1,000 – $2,500",
+          "$2,500 – $5,000",
+          "$5,000 – $10,000",
+          "$10,000+"
+        ]
+      },
+      {
+        "title": "Social & campaign",
+        "budgets": [
+          "$500 – $1,000",
+          "$1,000 – $2,500",
+          "$2,500 – $5,000",
+          "$5,000+"
+        ]
+      },
+      {
+        "title": "Something else",
+        "budgets": []
+      }
+    ],
+    "counts": [
+      "1",
+      "2 – 3",
+      "4 – 6",
+      "7+",
+      "Not sure yet"
+    ],
+    "sources": [
+      "Instagram",
+      "TikTok",
+      "YouTube",
+      "LinkedIn",
+      "Vimeo",
+      "Google",
+      "A friend or client",
+      "Other"
+    ],
+    "accent": "motion"
+  }
 }
