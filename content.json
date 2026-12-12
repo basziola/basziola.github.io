@@ -18,9 +18,11 @@
     "clients/pnlhub.png"
   ],
   "filters": [
-    "Logo animation",
     "Brand motion",
     "Explainer",
+    "Motion graphics",
+    "Showreel",
+    "Logo animation",
     "Social"
   ],
   "projects": [
@@ -47,12 +49,22 @@
     {
       "title": "Fanpool for Love Fantasy",
       "client": "Love Fantasy",
-      "category": "Brand motion",
+      "category": "Motion graphics",
       "year": "2025",
       "thumb": "work/fanpool.jpg",
       "video": "",
       "link": "https://vimeo.com/1138535132",
       "about": "A high-energy piece for Love Fantasy, home of P2P Fantasy Premier League contests, built around their bold identity and gameplay."
+    },
+    {
+      "title": "Ilemotion Showreel 2025",
+      "client": "Ilemotion",
+      "category": "Showreel",
+      "year": "2025",
+      "thumb": "work/reel.jpg",
+      "video": "",
+      "link": "https://vimeo.com/1112900165",
+      "about": "Our latest showreel: a cut of recent brand, logo and explainer work from the studio."
     },
     {
       "title": "AV Studios 2023 Showreel",

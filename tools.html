@@ -486,7 +486,7 @@ function build(C) {
     const thumb = p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy">` : `<canvas data-i="${i}"></canvas>`;
     const vid = p.video && !vimeoId(p.video) && !ytId(p.video) ? `<video data-src="${esc(p.video)}" muted loop playsinline preload="none"></video>` : '';
     return `<a class="card${p.thumb ? '' : ' todo'}" href="${esc(p.link || p.video || '#work')}" data-cat="${esc(p.category)}" data-play="${esc(p.link && (vimeoId(p.link) || ytId(p.link)) ? p.link : '')}">
-      <div class="th">${thumb}${vid}<span class="no">No. ${String(i + 1).padStart(2, '0')}</span><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span></div>
+      <div class="th">${thumb}${vid}<span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span></div>
       <div class="meta"><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div></a>`;
   }).join('');
   document.querySelectorAll('.card').forEach(card => {
