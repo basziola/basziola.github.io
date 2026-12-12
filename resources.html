@@ -167,6 +167,7 @@ h2 em { font-style:normal; color:var(--accent); }
 .svc .n { font:600 12.5px var(--mono); color:var(--accent); }
 .svc h3 { margin:46px 0 10px; font-size:22px; letter-spacing:-.02em; line-height:1.15; }
 .svc p { margin:0; color:var(--muted); font-size:15px; }
+.svc .sx { display:none; }
 
 /* about */
 .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:64px; align-items:start; }
@@ -270,6 +271,18 @@ footer .soc svg { width:19px; height:19px; }
   .logo img { height:17px; } .menu-btn { font-size:16px; }
   .hero .ctas { flex-wrap:nowrap; gap:10px; } .hero .ctas .btn { padding:12px 18px; font-size:14px; white-space:nowrap; }
   .wrap { padding:0 20px; } .grid, .grid.two, .svc, .apps { grid-template-columns:1fr; } .trust { gap:24px; } .trust .t { width:100%; text-align:center; }
+  .svc { gap:0; border-top:1px solid var(--line); }
+  .svc div { display:grid; grid-template-columns:38px 1fr 30px; align-items:center; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:22px 0; cursor:pointer; }
+  .svc div::after { display:none; }
+  .svc h3 { margin:0; font-size:21px; }
+  .svc .sx { display:block; position:relative; width:30px; height:30px; border-radius:50%; border:1px solid var(--line); transition:transform .4s var(--ease), background .3s, border-color .3s; }
+  .svc .sx::before, .svc .sx::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:2px; margin:-1px 0 0 -5.5px; background:currentColor; border-radius:2px; }
+  .svc .sx::after { transform:rotate(90deg); }
+  .svc div.open .sx { transform:rotate(45deg); background:var(--accent); border-color:var(--accent); color:var(--on); }
+  .svc p { grid-column:2 / 4; max-height:0; overflow:hidden; opacity:0; transition:max-height .5s var(--ease), opacity .4s, margin .4s; }
+  .svc div.open p { max-height:160px; opacity:1; margin-top:10px; }
+  .trust .t b { display:inline; } .trust .t b::before { content:" "; }
+  .photo img { top:-9%; height:109%; }
   .bar .lbl { display:none; } .say { padding:110px 0 80px; } .say .big::after { height:5px; bottom:-8px; } .app { flex-direction:column; align-items:flex-start; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .rv, .hero h1 .w, .hero p, .hero .ctas, .trust { opacity:1; transform:none; } }
@@ -485,7 +498,10 @@ function build(C) {
     card.addEventListener('click', e => { if (card.dataset.play) { e.preventDefault(); openVideo(card.dataset.play); } else if (card.getAttribute('href') === '#work') e.preventDefault(); });
   });
 
-  $('#svc').innerHTML = C.services.map((s, i) => `<div class="rv"><span class="n">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+  $('#svc').innerHTML = C.services.map((s, i) => `<div class="rv${i ? '' : ' open'}"><span class="n">0${i + 1}</span><h3>${esc(s.title)}</h3><span class="sx" aria-hidden="true"></span><p>${esc(s.text)}</p></div>`).join('');
+  // phones: services open one at a time, like an accordion
+  $('#svc').onclick = e => { if (!matchMedia('(max-width:640px)').matches) return; const d = e.target.closest('#svc > div'); if (!d) return;
+    const was = d.classList.contains('open'); $('#svc').querySelectorAll('.open').forEach(o => o.classList.remove('open')); if (!was) d.classList.add('open'); };
   $('#aboutText').innerHTML = C.about.text.map(t => `<p>${esc(t)}</p>`).join('');
   if (C.about.photo) { $('#photo').innerHTML = `<img src="${esc(C.about.photo)}" alt="" loading="lazy">`; $('#photo').classList.remove('todo'); }
   const tl = C.about.tools.map(t => `<span>${esc(t)}</span>`).join(''); $('#toolsTr').innerHTML = tl + tl;
