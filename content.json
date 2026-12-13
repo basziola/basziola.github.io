@@ -10,7 +10,11 @@
     "intro": "Where brands come alive.",
     "video": "work/reel-loop.mp4",
     "poster": "work/reel.jpg",
-    "reel": "https://vimeo.com/1112900165"
+    "reel": "https://vimeo.com/1112900165",
+    "statement": "Ilemotion is an independent {house of motion}, helping brands solve problems and tell their stories through motion.",
+    "reelTitle": "Ilemotion Showreel",
+    "reelNote": "Our latest cut",
+    "reelTags": "showreel / brand / logo / explainer"
   },
   "clients": [
     "clients/levitate.svg",
@@ -219,5 +223,13 @@
       "Other"
     ],
     "accent": "motion"
+  },
+  "logofolio": {
+    "title": "Logofolio",
+    "note": "Logo animations for brands",
+    "tags": "logo animation / brand marks",
+    "soonTitle": "A wall of logo animations is on its way.",
+    "soonText": "We're putting together the logos we've brought to life for brands. Until it's ready, you can see them on our Instagram.",
+    "items": []
   }
 }
