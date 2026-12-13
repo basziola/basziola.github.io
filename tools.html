@@ -79,9 +79,11 @@ body.open #menu .side { opacity:1; }
 .hero .top p { font-size:clamp(17px,1.5vw,23px); line-height:1.3; margin:0; color:var(--text); max-width:none; }
 .hero .top p em { font-style:normal; color:var(--accent); }
 .hero .two { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:end; }
-.tile { position:relative; overflow:hidden; cursor:pointer; background:#111215; border-radius:10px; }
+.tile { position:relative; overflow:hidden; cursor:pointer; background:#000; border-radius:10px; isolation:isolate; -webkit-mask-image:-webkit-radial-gradient(white, black); transform:translateZ(0); }
 .tile .vid { position:absolute; inset:0; transition:transform .8s var(--ease); }
-.tile .vid img, .tile .vid video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.tile .vid img, .tile .vid video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.tile .vid video { inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px); }
+.lf { background:#111215; }
 .tile:hover .vid { transform:scale(1.04); }
 .hero .t1 { aspect-ratio:16/9; } .hero .t2 { aspect-ratio:1/1; }
 .cap { margin-top:14px; font-size:clamp(17px,1.5vw,22px); line-height:1.3; }
@@ -323,7 +325,7 @@ footer .soc svg { width:19px; height:19px; }
   <nav><div class="wrap">
     <ul>
       <li><a href="./#top"><small>01</small>Home</a></li>
-      <li><a href="./#work"><small>02</small>Our Work</a></li>
+      <li><a href="projects.html"><small>02</small>Our Work</a></li>
       <li><a href="./#services"><small>03</small>Services</a></li>
       <li><a href="./#studio"><small>04</small>The Studio</a></li>
       <li><a href="tools.html"><small>05</small>Free Tools</a></li>
@@ -490,7 +492,7 @@ function build(C) {
   } else if (hv) {
     hm.insertAdjacentHTML('beforeend', `<video src="${esc(hv)}" ${C.hero.poster ? `poster="${esc(C.hero.poster)}"` : ''} autoplay muted loop playsinline webkit-playsinline preload="auto" style="opacity:0;transition:opacity 1s"></video>`);
     const v = hm.querySelector('video'); v.muted = true; v.defaultMuted = true;
-    v.addEventListener('playing', () => v.style.opacity = 1);
+    v.addEventListener('playing', () => { v.style.opacity = 1; setTimeout(() => { const ps = $('#heroPoster'); if (ps) ps.style.visibility = 'hidden'; }, 1100); });
     const go = () => v.play().catch(() => {}); go();
     document.addEventListener('touchstart', go, { once: true, passive: true });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
